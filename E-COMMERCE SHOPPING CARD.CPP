@@ -90,5 +90,65 @@ private:
                 break;
             }
         }
+        if (found) {
+            cout << "Product removed successfully!\n";
+        } else {
+            cout << "Product not found!\n";
+        }
+
+        calculateTotal();
+        return *this;
+    }
+
+    
+    void applyDiscount(double percent) {
+        double discount = total * percent / 100;
+        total -= discount;
+
+        discountTrail += "\nPercentage Discount: ";
+        discountTrail += to_string(percent) + "%";
+    }
+
+    
+    void applyDiscount(int flatAmount) {
+        double discount = flatAmount;
+
+        if (discount > total) {
+            discount = total;
+        }
+
+        total -= discount;
+
+        discountTrail += "\nFlat Discount: Rs. ";
+        discountTrail += to_string((int)discount);
+    }
+
+    
+    void applyDiscount(int buy, int get) {
+        if (buy <= 0 || get <= 0) {
+            cout << "Invalid Buy-X-Get-Y offer!\n";
+            return;
+        }
+
+        double discount = 0;
+
+        for (int i = 0; i < size; i++) {
+            int freeItems =
+                (items[i].quantity / (buy + get)) * get;
+
+            discount += freeItems * items[i].price;
+        }
+
+        if (discount > total) {
+            discount = total;
+        }
+
+        total -= discount;
+
+        discountTrail += "\nBuy " + to_string(buy);
+        discountTrail += " Get " + to_string(get);
+    }
+
+        
 
     
